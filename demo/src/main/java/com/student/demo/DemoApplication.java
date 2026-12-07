@@ -1,3 +1,4 @@
+
 package com.student.demo;
 
 import java.util.List;
@@ -6,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -23,120 +25,89 @@ public class DemoApplication {
     }
 }
 
+// Shared student details to avoid duplicated code
+@MappedSuperclass
+abstract class StudentDetails {
+
+    private String name;
+    private String email;
+    private String course;
+
+    protected StudentDetails() {
+    }
+
+    protected StudentDetails(String name, String email, String course) {
+        this.name = name;
+        this.email = email;
+        this.course = course;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+}
+
 // Student database entity
 @Entity
-class Student {
+class Student extends StudentDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
-    private String email;
-    private String course;
-
     public Student() {
+        super();
     }
 
     public Student(String name, String email, String course) {
-        this.name = name;
-        this.email = email;
-        this.course = course;
+        super(name, email, course);
     }
 
     public Long getId() {
         return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getCourse() {
-        return course;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setCourse(String course) {
-        this.course = course;
     }
 }
 
 // Student request DTO
-class StudentRequest {
-
-    private String name;
-    private String email;
-    private String course;
+class StudentRequest extends StudentDetails {
 
     public StudentRequest() {
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getCourse() {
-        return course;
-    }
-
-    public void setCourse(String course) {
-        this.course = course;
+        super();
     }
 }
 
 // Student response DTO
-class StudentResponse {
+class StudentResponse extends StudentDetails {
 
     private final Long id;
-    private final String name;
-    private final String email;
-    private final String course;
 
     public StudentResponse(Long id, String name, String email, String course) {
+        super(name, email, course);
         this.id = id;
-        this.name = name;
-        this.email = email;
-        this.course = course;
     }
 
     public Long getId() {
         return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getCourse() {
-        return course;
     }
 }
 
